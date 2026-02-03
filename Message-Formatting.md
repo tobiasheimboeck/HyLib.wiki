@@ -1,20 +1,20 @@
 # Message Formatting
 
-Der MessageParser konvertiert formatierte Strings mit Tags in Hytale Message-Objekte.
+The MessageParser converts formatted strings with tags into Hytale Message objects.
 
-## Überblick
+## Overview
 
-Der MessageParser unterstützt:
+The MessageParser supports:
 
-- **Farben** - Named Colors und Hex-Farben
-- **Gradienten** - Farbverläufe zwischen mehreren Farben
-- **Formatierung** - Bold, Italic, Underline, Monospace
-- **Links** - Klickbare Links
-- **Nested Tags** - Verschachtelte Formatierungen
+- **Colors** - Named colors and hex colors
+- **Gradients** - Color transitions between multiple colors
+- **Formatting** - Bold, Italic, Underline, Monospace
+- **Links** - Clickable links
+- **Nested Tags** - Nested formatting
 
-## Grundlagen
+## Basics
 
-### MessageParser verwenden
+### Using MessageParser
 
 ```java
 import dev.spacetivity.tobi.hylib.hytale.api.HytaleProvider;
@@ -24,20 +24,20 @@ import com.hypixel.hytale.server.core.Message;
 HytaleApi api = HytaleProvider.getApi();
 MessageParser parser = api.getMessageParser();
 
-// String mit Tags parsen
+// Parse string with tags
 String text = "<red>Hello</red> <bold>World</bold>";
 Message message = parser.parse(text);
 
-// Message senden
+// Send message
 player.sendMessage(message);
 ```
 
-## Farben
+## Colors
 
 ### Named Colors
 
 ```java
-// Verfügbare Named Colors:
+// Available Named Colors:
 // black, dark_blue, dark_green, dark_aqua, dark_red, dark_purple,
 // gold, gray, dark_gray, blue, green, aqua, red, light_purple,
 // yellow, white
@@ -47,56 +47,56 @@ String text = "<blue>Blue Text</blue>";
 String text = "<green>Green Text</green>";
 ```
 
-### Hex-Farben
+### Hex Colors
 
 ```java
-// Hex-Format: #RRGGBB
+// Hex format: #RRGGBB
 String text = "<color:#FF0000>Red Text</color>";
 String text = "<color:#00FF00>Green Text</color>";
 String text = "<color:#0000FF>Blue Text</color>";
 
-// Kurzform
+// Short form
 String text = "<c:#FF0000>Red Text</c>";
 ```
 
 ### Color Tag
 
 ```java
-// Mit color Tag
+// With color tag
 String text = "<color:red>Red Text</color>";
 String text = "<color:#FF0000>Red Text</color>";
 
-// Kurzform
+// Short form
 String text = "<c:red>Red Text</c>";
 ```
 
-## Gradienten
+## Gradients
 
-### Einfacher Gradient
+### Simple Gradient
 
 ```java
-// Gradient zwischen zwei Farben
+// Gradient between two colors
 String text = "<gradient:red:blue>Gradient Text</gradient>";
 
-// Kurzform
+// Short form
 String text = "<grnt:red:blue>Gradient Text</grnt>";
 ```
 
 ### Multi-Color Gradient
 
 ```java
-// Gradient mit mehreren Farben
+// Gradient with multiple colors
 String text = "<gradient:red:green:blue>Multi-Color Gradient</gradient>";
 ```
 
-### Gradient mit Hex-Farben
+### Gradient with Hex Colors
 
 ```java
-// Gradient mit Hex-Farben
+// Gradient with hex colors
 String text = "<gradient:#FF0000:#00FF00:#0000FF>Gradient</gradient>";
 ```
 
-## Formatierung
+## Formatting
 
 ### Bold
 
@@ -127,62 +127,62 @@ String text = "<monospace>Monospace Text</monospace>";
 String text = "<mono>Monospace Text</mono>";
 ```
 
-## Kombinierte Formatierung
+## Combined Formatting
 
-### Mehrere Formatierungen
+### Multiple Formatting
 
 ```java
 // Bold + Red
 String text = "<bold><red>Bold Red Text</red></bold>";
 
-// Oder verschachtelt
+// Or nested
 String text = "<red><bold>Bold Red Text</bold></red>";
 ```
 
 ### Reset Tag
 
 ```java
-// Alle Formatierungen zurücksetzen
+// Reset all formatting
 String text = "<red>Red Text</red> <reset>Normal Text</reset>";
 
-// Kurzform
+// Short form
 String text = "<red>Red Text</red> <r>Normal Text</r>";
 ```
 
 ## Links
 
-### Link erstellen
+### Create Link
 
 ```java
-// Link Tag
+// Link tag
 String text = "<link:https://example.com>Click here</link>";
 
-// Kurzform
+// Short form
 String text = "<url:https://example.com>Click here</url>";
 ```
 
-### Link mit Formatierung
+### Link with Formatting
 
 ```java
-// Link mit Farbe
+// Link with color
 String text = "<link:https://example.com><blue>Click here</blue></link>";
 ```
 
-## Komplexe Beispiele
+## Complex Examples
 
-### Kombinierte Tags
+### Combined Tags
 
 ```java
 String text = "<gradient:red:blue><bold>Bold Gradient Text</bold></gradient>";
 ```
 
-### Verschachtelte Formatierung
+### Nested Formatting
 
 ```java
 String text = "<red><bold>Red Bold</bold> <italic>Red Italic</italic></red>";
 ```
 
-### Mit Localization
+### With Localization
 
 ```java
 // In Language File: command.usage = "<red>Usage:</red> /{command} {args}"
@@ -192,38 +192,38 @@ Message message = localizationService.translate(
     Placeholder.of("command", "help"),
     Placeholder.of("args", "<player>")
 );
-// Ergebnis: <red>Usage:</red> /help <player>
+// Result: <red>Usage:</red> /help <player>
 ```
 
-## Verfügbare Tags
+## Available Tags
 
-### Farben
+### Colors
 
 - `<red>`, `<blue>`, `<green>`, etc. (Named Colors)
-- `<color:...>` oder `<c:...>` (Color Tag)
-- `<gradient:...>` oder `<grnt:...>` (Gradient Tag)
+- `<color:...>` or `<c:...>` (Color Tag)
+- `<gradient:...>` or `<grnt:...>` (Gradient Tag)
 
-### Formatierung
+### Formatting
 
-- `<bold>` oder `<b>` (Bold)
-- `<italic>` oder `<i>` oder `<em>` (Italic)
-- `<underline>` oder `<u>` (Underline)
-- `<monospace>` oder `<mono>` (Monospace)
-- `<reset>` oder `<r>` (Reset)
+- `<bold>` or `<b>` (Bold)
+- `<italic>` or `<i>` or `<em>` (Italic)
+- `<underline>` or `<u>` (Underline)
+- `<monospace>` or `<mono>` (Monospace)
+- `<reset>` or `<r>` (Reset)
 
 ### Links
 
-- `<link:...>` oder `<url:...>` (Link)
+- `<link:...>` or `<url:...>` (Link)
 
 ## Best Practices
 
-1. **Tags schließen** - Schließe alle öffnenden Tags
-2. **Verschachtelung** - Nutze verschachtelte Tags für komplexe Formatierungen
-3. **Reset verwenden** - Nutze `<reset>` um Formatierungen zurückzusetzen
-4. **Mit Localization** - Kombiniere mit Localization für mehrsprachige Nachrichten
-5. **Performance** - Parse Messages einmal und cachen sie bei Bedarf
+1. **Close Tags** - Close all opening tags
+2. **Nesting** - Use nested tags for complex formatting
+3. **Use Reset** - Use `<reset>` to reset formatting
+4. **With Localization** - Combine with localization for multi-language messages
+5. **Performance** - Parse messages once and cache them if needed
 
-## Beispiel: Vollständige Integration
+## Example: Complete Integration
 
 ```java
 public class MessageService {
@@ -254,7 +254,7 @@ public class MessageService {
 }
 ```
 
-## Nächste Schritte
+## Next Steps
 
-- **[Localization Guide](Localization-Guide)** - Mehrsprachigkeit implementieren
-- **[Player Management](Player-Management)** - Player-Nachrichten senden
+- **[Localization Guide](Localization-Guide)** - Implement multi-language support
+- **[Player Management](Player-Management)** - Send player messages

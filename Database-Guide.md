@@ -1,33 +1,33 @@
 # Database Guide
 
-Das Database API von HyLib bietet eine type-safe, SQL-Injection-sichere Schnittstelle für Datenbankoperationen mit MariaDB.
+The Database API of HyLib provides a type-safe, SQL-injection-safe interface for database operations with MariaDB.
 
-## Überblick
+## Overview
 
-Das Database Module besteht aus:
+The Database module consists of:
 
-- **DatabaseApi**: Zentrale API für Connections, Cache, Repositories und Executor
-- **DatabaseConnectionHandler**: Verwaltet Datenbankverbindungen und Connectors
+- **DatabaseApi**: Central API for connections, cache, repositories, and executor
+- **DatabaseConnectionHandler**: Manages database connections and connectors
 - **SqlBuilder**: Type-safe SQL Query Builder
-- **Repository Pattern**: Basis-Repositories für CRUD-Operationen
-- **Cache System**: In-Memory Caching für häufig genutzte Daten
+- **Repository Pattern**: Base repositories for CRUD operations
+- **Cache System**: In-Memory caching for frequently used data
 
-## Initialisierung
+## Initialization
 
-### 1. DatabaseApi erstellen und registrieren
+### 1. Create and Register DatabaseApi
 
 ```java
 import dev.spacetivity.tobi.hylib.database.api.DatabaseProvider;
 import dev.spacetivity.tobi.hylib.database.common.DatabaseApiImpl;
 
-// DatabaseApi erstellen
+// Create DatabaseApi
 DatabaseApiImpl dbApi = new DatabaseApiImpl();
 
-// Registrieren für globalen Zugriff
+// Register for global access
 DatabaseProvider.register(dbApi);
 ```
 
-### 2. Datenbankverbindung herstellen
+### 2. Establish Database Connection
 
 ```java
 import dev.spacetivity.tobi.hylib.database.api.DatabaseProvider;
@@ -35,7 +35,7 @@ import dev.spacetivity.tobi.hylib.database.api.connection.credentials.impl.Maria
 
 DatabaseApi api = DatabaseProvider.getApi();
 
-// MariaDB Credentials erstellen
+// Create MariaDB credentials
 MariaDbCredentials credentials = new MariaDbCredentials(
     "localhost",  // Hostname
     5520,         // Port
@@ -44,11 +44,11 @@ MariaDbCredentials credentials = new MariaDbCredentials(
     "password"    // Password
 );
 
-// Verbindung herstellen
+// Establish connection
 api.getDatabaseConnectionHandler().establishConnection(credentials);
 ```
 
-### 3. Connection abrufen
+### 3. Get Connection
 
 ```java
 import dev.spacetivity.tobi.hylib.database.api.connection.DatabaseType;
@@ -57,19 +57,19 @@ import java.sql.Connection;
 DatabaseApi api = DatabaseProvider.getApi();
 DatabaseConnectionHandler handler = api.getDatabaseConnectionHandler();
 
-// Connector abrufen
+// Get connector
 MariaDbConnector connector = handler.getConnectorNullsafe(DatabaseType.MARIADB)
     .getSafeConnection();
 
-// Connection abrufen
+// Get connection
 Connection connection = connector.getConnection();
 ```
 
 ## SQL Query Builder
 
-Der `SqlBuilder` bietet eine type-safe, fluent API für SQL-Queries. Siehe [SQL Query Builder](SQL-Query-Builder) für Details.
+The `SqlBuilder` provides a type-safe, fluent API for SQL queries. See [SQL Query Builder](SQL-Query-Builder) for details.
 
-### Beispiel: SELECT Query
+### Example: SELECT Query
 
 ```java
 import dev.spacetivity.tobi.hylib.database.api.connection.impl.sql.*;
@@ -87,9 +87,9 @@ BuiltQuery query = SqlBuilder.select(idCol, nameCol)
 
 ## Repository Pattern
 
-Repositories bieten eine abstrakte Schicht für Datenbankoperationen. Siehe [Repository Pattern](Repository-Pattern) für Details.
+Repositories provide an abstract layer for database operations. See [Repository Pattern](Repository-Pattern) for details.
 
-### Beispiel: Repository erstellen
+### Example: Create Repository
 
 ```java
 import dev.spacetivity.tobi.hylib.database.api.repository.impl.AbstractMariaDbRepository;
@@ -134,9 +134,9 @@ public class UserRepository extends AbstractMariaDbRepository<User> {
 
 ## Cache System
 
-Das Cache System bietet In-Memory Caching für häufig genutzte Daten. Siehe [Cache System](Cache-System) für Details.
+The Cache System provides in-memory caching for frequently used data. See [Cache System](Cache-System) for details.
 
-### Beispiel: Cache erstellen
+### Example: Create Cache
 
 ```java
 import dev.spacetivity.tobi.hylib.database.api.cache.AbstractThreadSafeInMemoryCache;
@@ -148,7 +148,7 @@ public class UserCache extends AbstractThreadSafeInMemoryCache<String, User> {
     }
 }
 
-// Cache verwenden
+// Use cache
 DatabaseApi api = DatabaseProvider.getApi();
 CacheLoader cacheLoader = api.getCacheLoader();
 
@@ -156,35 +156,35 @@ UserCache userCache = new UserCache();
 cacheLoader.register(userCache);
 ```
 
-## Asynchrone Operationen
+## Asynchronous Operations
 
-Das DatabaseApi bietet einen ExecutorService für asynchrone Operationen:
+The DatabaseApi provides an ExecutorService for asynchronous operations:
 
 ```java
 import java.util.concurrent.Future;
 
 DatabaseApi api = DatabaseProvider.getApi();
 
-// Task asynchron ausführen
+// Execute task asynchronously
 Future<?> future = api.execute(() -> {
-    // Datenbankoperationen hier
+    // Database operations here
     userRepository.insert(user);
 });
 
-// Auf Completion warten
+// Wait for completion
 future.get();
 ```
 
 ## Best Practices
 
-1. **Immer Table und Column Objekte verwenden** - Nie Strings direkt in SQL verwenden
-2. **PreparedStatements verwenden** - Alle Werte werden automatisch als Parameter übergeben
-3. **Repositories für Domain Logic** - Kapsle Datenbankoperationen in Repositories
-4. **Cache für häufig genutzte Daten** - Reduziere Datenbankzugriffe
-5. **Asynchrone Operationen für lange Tasks** - Nutze den ExecutorService
+1. **Always use Table and Column objects** - Never use strings directly in SQL
+2. **Use PreparedStatements** - All values are automatically passed as parameters
+3. **Repositories for Domain Logic** - Encapsulate database operations in repositories
+4. **Cache for frequently used data** - Reduce database access
+5. **Asynchronous operations for long tasks** - Use the ExecutorService
 
-## Nächste Schritte
+## Next Steps
 
-- **[SQL Query Builder](SQL-Query-Builder)** - Detaillierte Query-Builder Dokumentation
-- **[Repository Pattern](Repository-Pattern)** - Repository-Implementierung
-- **[Cache System](Cache-System)** - Caching-Strategien
+- **[SQL Query Builder](SQL-Query-Builder)** - Detailed Query Builder documentation
+- **[Repository Pattern](Repository-Pattern)** - Repository implementation
+- **[Cache System](Cache-System)** - Caching strategies

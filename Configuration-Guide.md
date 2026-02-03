@@ -1,19 +1,19 @@
 # Configuration Guide
 
-Der CodecBuilder bietet eine type-safe, fluent API für die Erstellung von Konfigurationen mit automatischer Serialisierung/Deserialisierung.
+The CodecBuilder provides a type-safe, fluent API for creating configurations with automatic serialization/deserialization.
 
-## Überblick
+## Overview
 
-Der CodecBuilder ermöglicht:
+The CodecBuilder enables:
 
-- **Type-Safe Configuration** - Fluent DSL mit Method References
-- **Automatische Serialisierung** - JSON/YAML Serialisierung
-- **Default Values** - Optionale Standardwerte für Felder
-- **Compile-Time Safety** - Type-Checking zur Compile-Zeit
+- **Type-Safe Configuration** - Fluent DSL with method references
+- **Automatic Serialization** - JSON/YAML serialization
+- **Default Values** - Optional default values for fields
+- **Compile-Time Safety** - Type-checking at compile time
 
-## Konfiguration erstellen
+## Creating a Configuration
 
-### 1. Config-Klasse definieren
+### 1. Define Config Class
 
 ```java
 import lombok.Getter;
@@ -31,7 +31,7 @@ public class DbConfig {
 }
 ```
 
-### 2. Codec erstellen
+### 2. Create Codec
 
 ```java
 import com.hypixel.hytale.codec.Codec;
@@ -67,7 +67,7 @@ public class DbConfig {
 }
 ```
 
-## Konfiguration verwenden
+## Using Configuration
 
 ### In Hytale Plugin
 
@@ -88,10 +88,10 @@ public class MyPlugin extends JavaPlugin {
     protected void setup() {
         super.setup();
         
-        // Config speichern (erstellt Datei mit Default-Werten falls nicht vorhanden)
+        // Save config (creates file with default values if not present)
         this.dbConfig.save();
         
-        // Config lesen
+        // Read config
         DbConfig config = dbConfig.get();
         String hostname = config.getHostname();
         int port = config.getPort();
@@ -99,7 +99,7 @@ public class MyPlugin extends JavaPlugin {
 }
 ```
 
-## Feld-Typen
+## Field Types
 
 ### String
 
@@ -145,7 +145,7 @@ public class MyPlugin extends JavaPlugin {
 
 ## Default Values
 
-### Mit Default Value
+### With Default Value
 
 ```java
 .field("Hostname", Codec.STRING, Config::setHostname, Config::getHostname)
@@ -153,16 +153,16 @@ public class MyPlugin extends JavaPlugin {
 .and()
 ```
 
-### Ohne Default Value
+### Without Default Value
 
 ```java
 .field("Hostname", Codec.STRING, Config::setHostname, Config::getHostname)
 .and()
 ```
 
-**Hinweis:** Felder ohne Default Value müssen in der Config-Datei vorhanden sein, sonst wird ein Fehler geworfen.
+**Note:** Fields without default values must be present in the config file, otherwise an error will be thrown.
 
-## Komplexes Beispiel
+## Complex Example
 
 ```java
 import lombok.Getter;
@@ -223,13 +223,13 @@ class DatabaseConfig {
 
 ## Best Practices
 
-1. **Lombok verwenden** - `@Getter` und `@Setter` für sauberen Code
-2. **Default Values setzen** - Für alle optionalen Felder
-3. **Method References** - Verwende Method References statt Lambdas
-4. **Nested Configs** - Für komplexe Strukturen
-5. **CODEC als static final** - Für bessere Performance
+1. **Use Lombok** - `@Getter` and `@Setter` for clean code
+2. **Set Default Values** - For all optional fields
+3. **Method References** - Use method references instead of lambdas
+4. **Nested Configs** - For complex structures
+5. **CODEC as static final** - For better performance
 
-## Nächste Schritte
+## Next Steps
 
-- **[Localization Guide](Localization-Guide)** - Mehrsprachigkeit implementieren
-- **[Database Guide](Database-Guide)** - Datenbankverbindungen einrichten
+- **[Localization Guide](Localization-Guide)** - Implement multi-language support
+- **[Database Guide](Database-Guide)** - Set up database connections

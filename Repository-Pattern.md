@@ -1,20 +1,20 @@
 # Repository Pattern
 
-Das Repository Pattern bietet eine abstrakte Schicht für Datenbankoperationen und automatische CRUD-Funktionalität.
+The Repository Pattern provides an abstract layer for database operations and automatic CRUD functionality.
 
-## Überblick
+## Overview
 
 Repositories in HyLib:
 
-- **Automatische CRUD-Operationen** - Get, GetAll, Delete, Insert
-- **Type-Safe Queries** - Verwendet SqlBuilder für alle Queries
-- **Automatische Tabellenerstellung** - Tabellen werden automatisch erstellt
-- **Sync und Async Support** - Beide Varianten verfügbar
-- **Foreign Key Support** - Referentielle Integrität
+- **Automatic CRUD Operations** - Get, GetAll, Delete, Insert
+- **Type-Safe Queries** - Uses SqlBuilder for all queries
+- **Automatic Table Creation** - Tables are automatically created
+- **Sync and Async Support** - Both variants available
+- **Foreign Key Support** - Referential integrity
 
-## Repository erstellen
+## Creating a Repository
 
-### Basis-Repository
+### Base Repository
 
 ```java
 import dev.spacetivity.tobi.hylib.database.api.repository.impl.AbstractMariaDbRepository;
@@ -26,7 +26,7 @@ import java.sql.SQLException;
 
 public class UserRepository extends AbstractMariaDbRepository<User> {
     
-    // Table und Column Definitionen als Konstanten
+    // Table and Column definitions as constants
     private static final Table USERS_TABLE = Table.of("users");
     private static final Column ID_COL = Column.of("id");
     private static final Column NAME_COL = Column.of("name");
@@ -63,9 +63,9 @@ public class UserRepository extends AbstractMariaDbRepository<User> {
 }
 ```
 
-## Automatische CRUD-Operationen
+## Automatic CRUD Operations
 
-### Synchron
+### Synchronous
 
 ```java
 UserRepository repo = new UserRepository(db, connection);
@@ -87,21 +87,21 @@ User newUser = new User(456, "John", "john@example.com");
 repo.insert(newUser);
 ```
 
-### Asynchron
+### Asynchronous
 
 ```java
 // Get by ID (async)
 CompletableFuture<User> userFuture = repo.getAsync(ID_COL, 123);
 userFuture.thenAccept(user -> {
     if (user != null) {
-        // User gefunden
+        // User found
     }
 });
 
 // Get all (async)
 CompletableFuture<List<User>> allUsersFuture = repo.getAllAsync();
 allUsersFuture.thenAccept(users -> {
-    // Alle Users verarbeiten
+    // Process all users
 });
 ```
 
@@ -140,7 +140,7 @@ public void updateName(int id, String newName) {
 }
 ```
 
-### Custom Query mit JOIN
+### Custom Query with JOIN
 
 ```java
 Table postsTable = Table.of("posts");
@@ -160,7 +160,7 @@ public List<User> findUsersWithPosts() {
 
 ## Foreign Keys
 
-### Foreign Key definieren
+### Define Foreign Key
 
 ```java
 // In PermissionNodeRepository
@@ -168,7 +168,7 @@ public static final Table PERMISSION_NODES_TABLE = Table.of("permission_nodes");
 public static final Column GROUP_NAME_COL = Column.of("group_name");
 public static final Column PERMISSION_COL = Column.of("permission");
 
-// Referenz auf PermissionGroupRepository
+// Reference to PermissionGroupRepository
 private static final Table PERMISSION_GROUPS_TABLE = PermissionGroupRepository.PERMISSION_GROUPS_TABLE;
 private static final Column PG_NAME_COL = PermissionGroupRepository.NAME_COL;
 
@@ -176,7 +176,7 @@ public PermissionNodeRepository(DatabaseConnectionHandler db, Connection connect
     super(db, TableDefinition.create(
         connection,
         PERMISSION_NODES_TABLE,
-        // Primary Key + Foreign Key kombiniert
+        // Primary Key + Foreign Key combined
         SQLColumn.fromPrimaryForeignKey(
             GROUP_NAME_COL,
             SQLDataType.VARCHAR,
@@ -188,7 +188,7 @@ public PermissionNodeRepository(DatabaseConnectionHandler db, Connection connect
 }
 ```
 
-### Foreign Key Methoden
+### Foreign Key Methods
 
 ```java
 // Foreign Key (NOT NULL)
@@ -197,7 +197,7 @@ SQLColumn.fromForeignKey(column, dataType, referencedTable, referencedColumn)
 // Foreign Key (nullable)
 SQLColumn.fromNullableForeignKey(column, dataType, referencedTable, referencedColumn)
 
-// Primary Key + Foreign Key kombiniert
+// Primary Key + Foreign Key combined
 SQLColumn.fromPrimaryForeignKey(column, dataType, referencedTable, referencedColumn)
 ```
 
@@ -220,7 +220,7 @@ public class PermissionNodeRepository extends AbstractMariaDbRepository<Permissi
         ));
     }
     
-    // Custom get-Methode für Composite Key
+    // Custom get method for composite key
     public PermissionInfo getByGroupAndPermission(String groupName, String permission) {
         BuiltQuery query = SqlBuilder.select(getColumns().toArray(new Column[0]))
             .from(getTable())
@@ -232,7 +232,7 @@ public class PermissionNodeRepository extends AbstractMariaDbRepository<Permissi
 }
 ```
 
-## Repository registrieren
+## Register Repository
 
 ```java
 import dev.spacetivity.tobi.hylib.database.api.DatabaseProvider;
@@ -244,19 +244,19 @@ RepositoryLoader loader = api.getRepositoryLoader();
 UserRepository userRepo = new UserRepository(db, connection);
 loader.register(userRepo, UserRepository.class);
 
-// Repository abrufen
+// Get repository
 Optional<UserRepository> repo = loader.get(UserRepository.class);
 ```
 
 ## Best Practices
 
-1. **Table und Column als Konstanten** - Verwende `public static final` für wiederverwendbare Definitionen
-2. **Foreign Keys als public static final** - Ermöglicht Referenzen von anderen Repositories
-3. **Custom Queries in Repository** - Kapsle Query-Logik im Repository
-4. **Async für lange Operationen** - Nutze `getAsync()` für nicht-blockierende Operationen
-5. **RowMapper wiederverwenden** - Nutze `this::deserializeResultSet` für konsistente Mapping
+1. **Table and Column as Constants** - Use `public static final` for reusable definitions
+2. **Foreign Keys as public static final** - Enables references from other repositories
+3. **Custom Queries in Repository** - Encapsulate query logic in repository
+4. **Async for Long Operations** - Use `getAsync()` for non-blocking operations
+5. **Reuse RowMapper** - Use `this::deserializeResultSet` for consistent mapping
 
-## Beispiel: Vollständiges Repository
+## Example: Complete Repository
 
 ```java
 public class UserRepository extends AbstractMariaDbRepository<User> {
@@ -295,7 +295,7 @@ public class UserRepository extends AbstractMariaDbRepository<User> {
         executeUpdate(insert);
     }
     
-    // Custom Queries
+    // Custom queries
     public List<User> findByName(String name) {
         BuiltQuery query = SqlBuilder.select(getColumns().toArray(new Column[0]))
             .from(getTable())
@@ -314,8 +314,8 @@ public class UserRepository extends AbstractMariaDbRepository<User> {
 }
 ```
 
-## Nächste Schritte
+## Next Steps
 
-- **[SQL Query Builder](SQL-Query-Builder)** - Detaillierte Query-Builder Dokumentation
-- **[Database Guide](Database-Guide)** - Vollständiger Database Guide
-- **[Foreign Keys Beispiel](../database-api/src/main/java/dev/spacetivity/tobi/hylib/database/api/connection/impl/sql/examples/README.md)** - Komplexes Beispiel mit Foreign Keys und JOINs
+- **[SQL Query Builder](SQL-Query-Builder)** - Detailed Query Builder documentation
+- **[Database Guide](Database-Guide)** - Complete Database Guide
+- **[Foreign Keys Example](../database-api/src/main/java/dev/spacetivity/tobi/hylib/database/api/connection/impl/sql/examples/README.md)** - Complex example with Foreign Keys and JOINs

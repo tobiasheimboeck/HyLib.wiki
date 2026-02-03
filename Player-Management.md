@@ -1,20 +1,20 @@
 # Player Management
 
-Der HyPlayerService bietet Verwaltung von Player-Daten, Sprach-Präferenzen und Online/Offline-Status.
+The HyPlayerService provides management of player data, language preferences, and online/offline status.
 
-## Überblick
+## Overview
 
-Der HyPlayerService unterstützt:
+The HyPlayerService supports:
 
-- **Online/Offline Players** - Verwaltung von Online- und Offline-Playern
-- **Language Preferences** - Spieler-spezifische Sprach-Präferenzen
-- **Database Integration** - Automatische Datenbank-Synchronisation
-- **Caching** - In-Memory Caching für schnellen Zugriff
-- **ECS Integration** - Synchronisation mit Hytale ECS Store
+- **Online/Offline Players** - Management of online and offline players
+- **Language Preferences** - Player-specific language preferences
+- **Database Integration** - Automatic database synchronization
+- **Caching** - In-memory caching for fast access
+- **ECS Integration** - Synchronization with Hytale ECS Store
 
 ## Setup
 
-### HyPlayerService initialisieren
+### Initialize HyPlayerService
 
 ```java
 import dev.spacetivity.tobi.hylib.hytale.api.HytaleProvider;
@@ -36,7 +36,7 @@ public class MyPlugin extends JavaPlugin {
 
 ## Online Players
 
-### Online Player abrufen
+### Get Online Player
 
 ```java
 import dev.spacetivity.tobi.hylib.hytale.api.player.HyPlayer;
@@ -52,16 +52,16 @@ HyPlayer player = playerService.getOnlineHyPlayer("PlayerName");
 // By PlayerRef
 HyPlayer player = playerService.getOnlineHyPlayer(playerRef);
 
-// Alle Online Players
+// All Online Players
 Set<HyPlayer> onlinePlayers = playerService.getOnlineHyPlayers();
 ```
 
-### Online Status prüfen
+### Check Online Status
 
 ```java
 HyPlayer player = playerService.getOnlineHyPlayer(playerId);
 if (player != null) {
-    // Player ist online
+    // Player is online
     Lang playerLang = player.getLanguage();
     String username = player.getUsername();
 }
@@ -69,7 +69,7 @@ if (player != null) {
 
 ## Offline Players
 
-### Offline Player abrufen
+### Get Offline Player
 
 ```java
 import java.util.concurrent.CompletableFuture;
@@ -78,43 +78,43 @@ import java.util.concurrent.CompletableFuture;
 CompletableFuture<HyPlayer> playerFuture = playerService.getOfflineHyPlayer(playerId);
 playerFuture.thenAccept(player -> {
     if (player != null) {
-        // Player gefunden
+        // Player found
     }
 });
 
 // By Username (async)
 CompletableFuture<HyPlayer> playerFuture = playerService.getOfflineHyPlayer("PlayerName");
 
-// Alle Offline Players (async)
+// All Offline Players (async)
 CompletableFuture<List<HyPlayer>> playersFuture = playerService.getOfflineHyPlayers();
 ```
 
-## Player erstellen
+## Create Player
 
-### Neuen Player erstellen
+### Create New Player
 
 ```java
 UUID playerId = UUID.fromString("...");
 String username = "PlayerName";
 
-// Player erstellen (mit Standard-Sprache)
+// Create player (with default language)
 playerService.createHyPlayer(playerId, username);
 ```
 
-## Player löschen
+## Delete Player
 
-### Player löschen
+### Delete Player
 
 ```java
 UUID playerId = UUID.fromString("...");
 
-// Player löschen (aus Datenbank und Cache)
+// Delete player (from database and cache)
 playerService.deleteHyPlayer(playerId);
 ```
 
 ## Language Preferences
 
-### Sprache ändern
+### Change Language
 
 ```java
 import dev.spacetivity.tobi.hylib.hytale.api.localization.Lang;
@@ -122,11 +122,11 @@ import dev.spacetivity.tobi.hylib.hytale.api.localization.Lang;
 UUID playerId = UUID.fromString("...");
 Lang newLang = Lang.GERMAN;
 
-// Sprache ändern (Datenbank + Cache)
+// Change language (database + cache)
 playerService.changeLanguage(playerId, newLang);
 ```
 
-### Sprache mit ECS synchronisieren
+### Synchronize Language with ECS
 
 ```java
 import com.hypixel.hytale.component.Ref;
@@ -138,18 +138,18 @@ Lang newLang = Lang.GERMAN;
 Ref<EntityStore> playerRef = ...;
 Store<EntityStore> store = ...;
 
-// Sprache ändern und mit ECS synchronisieren
+// Change language and synchronize with ECS
 playerService.setLanguageAndSync(playerId, newLang, playerRef, store);
 ```
 
-### Player-Sprache abrufen
+### Get Player Language
 
 ```java
 HyPlayer player = playerService.getOnlineHyPlayer(playerId);
 if (player != null) {
     Lang playerLang = player.getLanguage();
     
-    // Mit Localization verwenden
+    // Use with Localization
     Message message = localizationService.translate(
         LangKey.of("welcome"),
         playerLang
@@ -157,50 +157,50 @@ if (player != null) {
 }
 ```
 
-## Username ändern
+## Change Username
 
-### Username aktualisieren
+### Update Username
 
 ```java
 UUID playerId = UUID.fromString("...");
 String newUsername = "NewPlayerName";
 
-// Username ändern (Datenbank + Cache)
+// Change username (database + cache)
 playerService.changeUsername(playerId, newUsername);
 ```
 
 ## Caching
 
-### Player laden und cachen
+### Load and Cache Player
 
 ```java
 import java.util.function.Consumer;
 
 UUID playerId = UUID.fromString("...");
 
-// Player laden und automatisch cachen
+// Load player and automatically cache
 playerService.loadHyPlayer(playerId, player -> {
     if (player != null) {
-        // Player geladen und gecacht
+        // Player loaded and cached
     }
 });
 ```
 
-### Player manuell cachen
+### Manually Cache Player
 
 ```java
-HyPlayer player = ...; // Player-Objekt
+HyPlayer player = ...; // Player object
 
-// Player manuell cachen
+// Manually cache player
 playerService.cacheHyPlayer(playerId, player);
 ```
 
-### Player aus Cache entfernen
+### Remove Player from Cache
 
 ```java
 UUID playerId = UUID.fromString("...");
 
-// Player aus Cache entfernen
+// Remove player from cache
 playerService.removeCachedHyPlayer(playerId);
 ```
 
@@ -217,10 +217,10 @@ public void onPlayerReady(PlayerReadyEvent event) {
     PlayerRef playerRef = event.getPlayerRef();
     UUID playerId = playerRef.getUniqueId();
     
-    // Player laden und cachen
+    // Load and cache player
     playerService.loadHyPlayer(playerId, player -> {
         if (player != null) {
-            // Player bereit
+            // Player ready
             Lang playerLang = player.getLanguage();
         }
     });
@@ -231,12 +231,12 @@ public void onPlayerDisconnect(PlayerDisconnectEvent event) {
     PlayerRef playerRef = event.getPlayerRef();
     UUID playerId = playerRef.getUniqueId();
     
-    // Player aus Cache entfernen (optional)
+    // Remove player from cache (optional)
     playerService.removeCachedHyPlayer(playerId);
 }
 ```
 
-## Beispiel: Vollständige Integration
+## Example: Complete Integration
 
 ```java
 public class PlayerManager {
@@ -252,10 +252,10 @@ public class PlayerManager {
     public void sendWelcomeMessage(PlayerRef playerRef) {
         UUID playerId = playerRef.getUniqueId();
         
-        // Online Player abrufen
+        // Get online player
         HyPlayer player = playerService.getOnlineHyPlayer(playerRef);
         if (player == null) {
-            // Falls nicht online, aus Datenbank laden
+            // If not online, load from database
             playerService.loadHyPlayer(playerId, loadedPlayer -> {
                 if (loadedPlayer != null) {
                     sendWelcomeMessage(playerRef, loadedPlayer);
@@ -283,11 +283,11 @@ public class PlayerManager {
     public void changePlayerLanguage(PlayerRef playerRef, Lang newLang) {
         UUID playerId = playerRef.getUniqueId();
         
-        // Sprache ändern und mit ECS synchronisieren
-        Store<EntityStore> store = ...; // Store abrufen
+        // Change language and synchronize with ECS
+        Store<EntityStore> store = ...; // Get store
         playerService.setLanguageAndSync(playerId, newLang, playerRef, store);
         
-        // Bestätigungs-Nachricht senden
+        // Send confirmation message
         LangKey key = LangKey.of("command.language.set");
         Message message = localizationService.translate(
             key,
@@ -301,13 +301,13 @@ public class PlayerManager {
 
 ## Best Practices
 
-1. **Online Players bevorzugen** - Nutze `getOnlineHyPlayer()` für bessere Performance
-2. **Async für Offline** - Nutze `getOfflineHyPlayer()` für Offline-Zugriffe
-3. **Cache nutzen** - Player werden automatisch gecacht
-4. **Language Preferences** - Speichere Player-Sprache für personalisierte Nachrichten
-5. **ECS Synchronisation** - Nutze `setLanguageAndSync()` für ECS-Integration
+1. **Prefer Online Players** - Use `getOnlineHyPlayer()` for better performance
+2. **Async for Offline** - Use `getOfflineHyPlayer()` for offline access
+3. **Use Cache** - Players are automatically cached
+4. **Language Preferences** - Store player language for personalized messages
+5. **ECS Synchronization** - Use `setLanguageAndSync()` for ECS integration
 
-## Nächste Schritte
+## Next Steps
 
-- **[Localization Guide](Localization-Guide)** - Mehrsprachigkeit implementieren
-- **[Message Formatting](Message-Formatting)** - Formatierte Nachrichten senden
+- **[Localization Guide](Localization-Guide)** - Implement multi-language support
+- **[Message Formatting](Message-Formatting)** - Send formatted messages

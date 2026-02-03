@@ -1,17 +1,17 @@
 # Installation
 
-Diese Anleitung erklärt, wie du HyLib in deinem Projekt einrichtest und verwendest.
+This guide explains how to set up and use HyLib in your project.
 
-## Voraussetzungen
+## Prerequisites
 
 - **Java 21+**
 - **Gradle 8.0+**
-- **GitHub Personal Access Token** (für GitHub Packages Zugriff)
-- **Hytale Server** (für Hytale Module)
+- **GitHub Personal Access Token** (for GitHub Packages access)
+- **Hytale Server** (for Hytale modules)
 
-## Schritt 1: GitHub Packages Repository hinzufügen
+## Step 1: Add GitHub Packages Repository
 
-Füge das GitHub Packages Repository zu deiner `build.gradle.kts` hinzu:
+Add the GitHub Packages repository to your `build.gradle.kts`:
 
 ```kotlin
 repositories {
@@ -41,84 +41,84 @@ repositories {
 }
 ```
 
-**Wichtig:** Ersetze `Spacetivity/HyLib` mit dem tatsächlichen Owner/Repository-Namen, falls abweichend.
+**Important:** Replace `Spacetivity/HyLib` with the actual owner/repository name if different.
 
-## Schritt 2: Authentifizierung einrichten
+## Step 2: Set Up Authentication
 
-GitHub Packages erfordert Authentifizierung. Du hast zwei Optionen:
+GitHub Packages requires authentication. You have two options:
 
-### Option A: gradle.properties (Empfohlen für lokale Entwicklung)
+### Option A: gradle.properties (Recommended for local development)
 
-Erstelle eine `gradle.properties` Datei im Projekt-Root:
+Create a `gradle.properties` file in the project root:
 
 ```properties
-github.username=dein-github-username
-github.token=ghp_dein_personal_access_token_hier
+github.username=your-github-username
+github.token=ghp_your_personal_access_token_here
 ```
 
-**Wichtig:** `gradle.properties` sollte in `.gitignore` sein und wird nicht committed!
+**Important:** `gradle.properties` should be in `.gitignore` and not committed!
 
-### Option B: Umgebungsvariablen
+### Option B: Environment Variables
 
 ```bash
 # Linux/Mac
-export GITHUB_ACTOR=dein-github-username
-export GITHUB_TOKEN=ghp_dein_personal_access_token_hier
+export GITHUB_ACTOR=your-github-username
+export GITHUB_TOKEN=ghp_your_personal_access_token_here
 
 # Windows (PowerShell)
-$env:GITHUB_ACTOR="dein-github-username"
-$env:GITHUB_TOKEN="ghp_dein_personal_access_token_hier"
+$env:GITHUB_ACTOR="your-github-username"
+$env:GITHUB_TOKEN="ghp_your_personal_access_token_here"
 
 # Windows (CMD)
-set GITHUB_ACTOR=dein-github-username
-set GITHUB_TOKEN=ghp_dein_personal_access_token_hier
+set GITHUB_ACTOR=your-github-username
+set GITHUB_TOKEN=ghp_your_personal_access_token_here
 ```
 
-### GitHub Token erstellen
+### Create GitHub Token
 
-1. Gehe zu: https://github.com/settings/tokens
-2. Klicke auf "Generate new token (classic)"
-3. Wähle die Berechtigung `read:packages` (und optional `write:packages` für Publishing)
-4. Kopiere den generierten Token (beginnt mit `ghp_`)
+1. Go to: https://github.com/settings/tokens
+2. Click "Generate new token (classic)"
+3. Select the `read:packages` permission (and optionally `write:packages` for publishing)
+4. Copy the generated token (starts with `ghp_`)
 
-## Schritt 3: Dependencies hinzufügen
+## Step 3: Add Dependencies
 
-Füge die benötigten HyLib Module zu deiner `build.gradle.kts` hinzu:
+Add the required HyLib modules to your `build.gradle.kts`:
 
 ```kotlin
 dependencies {
-    // Database API (Hytale-unabhängig)
+    // Database API (Hytale-independent)
     implementation("dev.spacetivity.tobi.hylib.database:database-api:VERSION")
     implementation("dev.spacetivity.tobi.hylib.database:database-common:VERSION")
     
-    // Hytale API (für Hytale-spezifische Features)
+    // Hytale API (for Hytale-specific features)
     implementation("dev.spacetivity.tobi.hylib.hytale:hytale-api:VERSION")
     implementation("dev.spacetivity.tobi.hylib.hytale:hytale-common:VERSION")
     
-    // Hytale Server (für BuilderCodec und Config)
+    // Hytale Server (for BuilderCodec and Config)
     compileOnly("com.hypixel.hytale:Server:2026.01.22-6f8bdbdc4")
     
-    // Lombok (optional, aber empfohlen)
+    // Lombok (optional, but recommended)
     compileOnly("org.projectlombok:lombok:1.18.30")
     annotationProcessor("org.projectlombok:lombok:1.18.30")
 }
 ```
 
-**Ersetze `VERSION`** mit der gewünschten Version (z.B. `1.0.0`).
+**Replace `VERSION`** with the desired version (e.g., `1.0.0`).
 
-Verfügbare Versionen findest du unter:
+Available versions can be found at:
 `https://github.com/Spacetivity/HyLib/packages`
 
-## Schritt 4: Projekt synchronisieren
+## Step 4: Synchronize Project
 
-Nach dem Hinzufügen der Dependencies:
+After adding the dependencies:
 
-1. **Gradle Sync** durchführen (in deiner IDE)
-2. Oder manuell: `./gradlew build --refresh-dependencies`
+1. **Gradle Sync** (in your IDE)
+2. Or manually: `./gradlew build --refresh-dependencies`
 
-## Vollständiges Beispiel
+## Complete Example
 
-Hier ist ein vollständiges `build.gradle.kts` Beispiel:
+Here is a complete `build.gradle.kts` example:
 
 ```kotlin
 plugins {
@@ -126,7 +126,7 @@ plugins {
     id("java-library")
 }
 
-group = "dein.plugin.package"
+group = "your.plugin.package"
 version = "1.0.0"
 
 repositories {
@@ -153,11 +153,11 @@ repositories {
 }
 
 dependencies {
-    // HyLib Database Module
+    // HyLib Database Modules
     implementation("dev.spacetivity.tobi.hylib.database:database-api:1.0.0")
     implementation("dev.spacetivity.tobi.hylib.database:database-common:1.0.0")
     
-    // HyLib Hytale Module
+    // HyLib Hytale Modules
     implementation("dev.spacetivity.tobi.hylib.hytale:hytale-api:1.0.0")
     implementation("dev.spacetivity.tobi.hylib.hytale:hytale-common:1.0.0")
     
@@ -176,29 +176,29 @@ java {
 }
 ```
 
-## Nächste Schritte
+## Next Steps
 
-Nach der Installation:
+After installation:
 
-1. **[Database Guide](Database-Guide)** - Datenbankverbindungen einrichten
-2. **[Configuration Guide](Configuration-Guide)** - Erste Konfiguration erstellen
-3. **[Localization Guide](Localization-Guide)** - Mehrsprachigkeit hinzufügen
+1. **[Database Guide](Database-Guide)** - Set up database connections
+2. **[Configuration Guide](Configuration-Guide)** - Create your first configuration
+3. **[Localization Guide](Localization-Guide)** - Add multi-language support
 
 ## Troubleshooting
 
 ### "Could not resolve dependency"
 
-- Stelle sicher, dass dein GitHub Token korrekt ist und die Berechtigung `read:packages` hat
-- Überprüfe, ob der Repository-Name korrekt ist (`Spacetivity/HyLib`)
-- Versuche `./gradlew build --refresh-dependencies`
+- Make sure your GitHub token is correct and has the `read:packages` permission
+- Check if the repository name is correct (`Spacetivity/HyLib`)
+- Try `./gradlew build --refresh-dependencies`
 
 ### "Authentication failed"
 
-- Überprüfe deine `gradle.properties` oder Umgebungsvariablen
-- Stelle sicher, dass der Token nicht abgelaufen ist
-- Token muss mit `ghp_` beginnen
+- Check your `gradle.properties` or environment variables
+- Make sure the token hasn't expired
+- Token must start with `ghp_`
 
 ### "Package not found"
 
-- Überprüfe, ob die Version existiert: `https://github.com/Spacetivity/HyLib/packages`
-- Stelle sicher, dass du Zugriff auf das Repository hast (bei privaten Repos)
+- Check if the version exists: `https://github.com/Spacetivity/HyLib/packages`
+- Make sure you have access to the repository (for private repos)

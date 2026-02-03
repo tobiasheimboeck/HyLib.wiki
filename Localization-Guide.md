@@ -1,22 +1,22 @@
 # Localization Guide
 
-Das Localization System bietet Mehrsprachigkeit mit automatischer Fallback-Logik und Placeholder-Unterstützung.
+The Localization System provides multi-language support with automatic fallback logic and placeholder support.
 
-## Überblick
+## Overview
 
-Das Localization System unterstützt:
+The Localization System supports:
 
-- **Mehrere Sprachen** - Beliebige Anzahl von Sprachen
-- **Placeholder** - Dynamische Werte in Übersetzungen
-- **Fallback** - Automatischer Fallback auf Standard-Sprache
-- **Plugin-Integration** - Mehrere Plugins können Übersetzungen bereitstellen
-- **Message Formatting** - Automatisches Parsen von Formatierungs-Tags
+- **Multiple Languages** - Any number of languages
+- **Placeholders** - Dynamic values in translations
+- **Fallback** - Automatic fallback to default language
+- **Plugin Integration** - Multiple plugins can provide translations
+- **Message Formatting** - Automatic parsing of formatting tags
 
 ## Setup
 
-### 1. Language Files erstellen
+### 1. Create Language Files
 
-Erstelle JSON-Dateien in `src/main/resources/lang/{language}/*.json`:
+Create JSON files in `src/main/resources/lang/{language}/*.json`:
 
 **`src/main/resources/lang/en/command.json`:**
 ```json
@@ -36,7 +36,7 @@ Erstelle JSON-Dateien in `src/main/resources/lang/{language}/*.json`:
 }
 ```
 
-### 2. LocalizationService initialisieren
+### 2. Initialize LocalizationService
 
 ```java
 import dev.spacetivity.tobi.hylib.hytale.api.HytaleProvider;
@@ -53,41 +53,41 @@ public class MyPlugin extends JavaPlugin {
         HytaleApi api = HytaleProvider.getApi();
         this.localizationService = api.getLocalizationService();
         
-        // Plugin's Language Source registrieren
+        // Register plugin's language source
         localizationService.registerLanguageSource(getClass().getClassLoader());
     }
 }
 ```
 
-## Übersetzungen verwenden
+## Using Translations
 
-### Einfache Übersetzung
+### Simple Translation
 
 ```java
 import dev.spacetivity.tobi.hylib.hytale.api.localization.LangKey;
 import dev.spacetivity.tobi.hylib.hytale.api.localization.Lang;
 import com.hypixel.hytale.server.core.Message;
 
-// LangKey erstellen
+// Create LangKey
 LangKey key = LangKey.of("command.usage");
 
-// Übersetzen (mit Standard-Sprache)
+// Translate (with default language)
 Message message = localizationService.translate(key);
 
-// Übersetzen (mit spezifischer Sprache)
+// Translate (with specific language)
 Message message = localizationService.translate(key, Lang.GERMAN);
 ```
 
-### Mit Placeholders
+### With Placeholders
 
 ```java
 import dev.spacetivity.tobi.hylib.hytale.api.localization.Placeholder;
 
-// Placeholder definieren
+// Define placeholders
 Placeholder commandPlaceholder = Placeholder.of("command", "help");
 Placeholder argsPlaceholder = Placeholder.of("args", "<player>");
 
-// Übersetzen mit Placeholders
+// Translate with placeholders
 LangKey key = LangKey.of("command.usage");
 Message message = localizationService.translate(
     key,
@@ -96,10 +96,10 @@ Message message = localizationService.translate(
 );
 ```
 
-### Raw String (ohne Message-Formatting)
+### Raw String (without Message Formatting)
 
 ```java
-// Übersetzung als String (ohne Message-Parsing)
+// Translation as String (without Message parsing)
 String translation = localizationService.getRawTranslation(
     LangKey.of("command.usage"),
     Lang.ENGLISH,
@@ -107,36 +107,36 @@ String translation = localizationService.getRawTranslation(
 );
 ```
 
-## Verfügbare Sprachen
+## Available Languages
 
-### Standard-Sprache abrufen
+### Get Default Language
 
 ```java
 Lang defaultLang = localizationService.getDefaultLanguage();
 ```
 
-### Verfügbare Sprachen abrufen
+### Get Available Languages
 
 ```java
 Set<Lang> availableLangs = localizationService.getAvailableLanguages();
 ```
 
-### Sprache prüfen
+### Check Language
 
 ```java
 boolean isAvailable = localizationService.isLanguageAvailable(Lang.GERMAN);
 boolean hasKey = localizationService.hasKey(LangKey.of("command.usage"), Lang.ENGLISH);
 ```
 
-## Placeholder
+## Placeholders
 
-### Placeholder erstellen
+### Create Placeholder
 
 ```java
-// Einfacher Placeholder
+// Simple placeholder
 Placeholder namePlaceholder = Placeholder.of("name", "John");
 
-// Mehrere Placeholders
+// Multiple placeholders
 Placeholder namePlaceholder = Placeholder.of("name", "John");
 Placeholder agePlaceholder = Placeholder.of("age", "25");
 ```
@@ -149,7 +149,7 @@ Placeholder agePlaceholder = Placeholder.of("age", "25");
 }
 ```
 
-### Placeholder verwenden
+### Use Placeholder
 
 ```java
 LangKey key = LangKey.of("player.info");
@@ -162,18 +162,18 @@ Message message = localizationService.translate(
 
 ## Reload
 
-### Language Files neu laden
+### Reload Language Files
 
 ```java
-// Alle Language Files neu laden
+// Reload all language files
 localizationService.reload();
 ```
 
-**Hinweis:** Fehler beim Reload werden geloggt, bestehende Übersetzungen bleiben erhalten.
+**Note:** Errors during reload are logged, existing translations remain available.
 
-## Plugin-Integration
+## Plugin Integration
 
-### Mehrere Plugins registrieren
+### Register Multiple Plugins
 
 ```java
 // Plugin 1
@@ -183,43 +183,43 @@ localizationService.registerLanguageSource(plugin1ClassLoader);
 localizationService.registerLanguageSource(plugin2ClassLoader);
 ```
 
-**Wichtig:** Später registrierte Sources überschreiben existierende Keys!
+**Important:** Later registered sources override existing keys!
 
 ## Lang Enum
 
-### Verfügbare Sprachen
+### Available Languages
 
 ```java
 Lang.ENGLISH    // en
 Lang.GERMAN     // de
 Lang.FRENCH     // fr
 Lang.SPANISH    // es
-// ... weitere Sprachen
+// ... more languages
 ```
 
 ### Custom Language
 
 ```java
-// Custom Language erstellen
+// Create custom language
 Lang customLang = Lang.of("custom", "Custom Language");
 ```
 
 ## Best Practices
 
-1. **LangKey als Konstanten** - Definiere LangKeys als `public static final`
-2. **Placeholder validieren** - Stelle sicher, dass alle Placeholders vorhanden sind
-3. **Fallback nutzen** - Nutze die Standard-Sprache als Fallback
-4. **Message Formatting** - Nutze Formatierungs-Tags in Übersetzungen
-5. **Plugin-Namespace** - Verwende Plugin-spezifische Key-Präfixe
+1. **LangKey as Constants** - Define LangKeys as `public static final`
+2. **Validate Placeholders** - Ensure all placeholders are present
+3. **Use Fallback** - Use the default language as fallback
+4. **Message Formatting** - Use formatting tags in translations
+5. **Plugin Namespace** - Use plugin-specific key prefixes
 
-## Beispiel: Vollständige Integration
+## Example: Complete Integration
 
 ```java
 public class MyPlugin extends JavaPlugin {
     
     private LocalizationService localizationService;
     
-    // LangKeys als Konstanten
+    // LangKeys as constants
     private static final LangKey COMMAND_USAGE = LangKey.of("command.usage");
     private static final LangKey LANGUAGE_SET = LangKey.of("command.language.set");
     
@@ -230,7 +230,7 @@ public class MyPlugin extends JavaPlugin {
         HytaleApi api = HytaleProvider.getApi();
         this.localizationService = api.getLocalizationService();
         
-        // Language Source registrieren
+        // Register language source
         localizationService.registerLanguageSource(getClass().getClassLoader());
     }
     
@@ -253,7 +253,7 @@ public class MyPlugin extends JavaPlugin {
 }
 ```
 
-## Nächste Schritte
+## Next Steps
 
-- **[Message Formatting](Message-Formatting)** - Formatierte Nachrichten mit Tags
-- **[Player Management](Player-Management)** - Player-Sprach-Präferenzen
+- **[Message Formatting](Message-Formatting)** - Formatted messages with tags
+- **[Player Management](Player-Management)** - Player language preferences

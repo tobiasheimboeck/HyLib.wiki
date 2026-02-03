@@ -1,61 +1,61 @@
-# GitHub Wiki Setup Anleitung
+# GitHub Wiki Setup Guide
 
-Diese Dateien sind für das GitHub Wiki vorbereitet. Um das Wiki zu aktivieren und diese Dokumentation zu verwenden:
+These files are prepared for the GitHub Wiki. To activate the wiki and use this documentation:
 
-## GitHub Wiki aktivieren
+## Activate GitHub Wiki
 
-1. Gehe zu deinem Repository auf GitHub
-2. Klicke auf **Settings** → **Features**
-3. Aktiviere **Wikis** (falls noch nicht aktiviert)
-4. Klicke auf **Wiki** im Repository-Menü
+1. Go to your repository on GitHub
+2. Click **Settings** → **Features**
+3. Enable **Wikis** (if not already enabled)
+4. Click **Wiki** in the repository menu
 
-## Wiki-Seiten hochladen
+## Upload Wiki Pages
 
-Das GitHub Wiki ist ein separates Git-Repository. Du kannst die Seiten auf zwei Arten hochladen:
+The GitHub Wiki is a separate Git repository. You can upload pages in two ways:
 
-### Option 1: Über GitHub Web Interface
+### Option 1: Via GitHub Web Interface
 
-1. Gehe zum Wiki-Tab deines Repositories
-2. Klicke auf **Create the first page** oder **New Page**
-3. Kopiere den Inhalt aus den entsprechenden `.md` Dateien in diesem Verzeichnis
-4. Speichere die Seite
+1. Go to the Wiki tab of your repository
+2. Click **Create the first page** or **New Page**
+3. Copy the content from the corresponding `.md` files in this directory
+4. Save the page
 
-### Option 2: Über Git Clone
+### Option 2: Via Git Clone
 
 ```bash
-# Wiki Repository klonen
+# Clone Wiki repository
 git clone https://github.com/Spacetivity/HyLib.wiki.git
 
-# Dateien kopieren
+# Copy files
 cp wiki/*.md HyLib.wiki/
 
-# Committen und pushen
+# Commit and push
 cd HyLib.wiki
 git add .
 git commit -m "Add wiki documentation"
 git push origin master
 ```
 
-## Wiki-Struktur
+## Wiki Structure
 
-Die folgenden Seiten sollten erstellt werden:
+The following pages should be created:
 
-1. **Home.md** - Hauptseite mit Übersicht
-2. **Installation.md** - Installations-Anleitung
-3. **Database-Guide.md** - Database API Guide
-4. **SQL-Query-Builder.md** - SQL Query Builder Dokumentation
-5. **Repository-Pattern.md** - Repository Pattern Guide
-6. **Configuration-Guide.md** - Configuration API Guide
-7. **Localization-Guide.md** - Localization System Guide
-8. **Message-Formatting.md** - Message Formatting Guide
-9. **Player-Management.md** - Player Management Guide
-10. **Cache-System.md** - Cache System Guide
+1. **Home.md** - Main page with overview
+2. **Installation.md** - Installation guide
+3. **Database-Guide.md** - Database API guide
+4. **SQL-Query-Builder.md** - SQL Query Builder documentation
+5. **Repository-Pattern.md** - Repository Pattern guide
+6. **Configuration-Guide.md** - Configuration API guide
+7. **Localization-Guide.md** - Localization System guide
+8. **Message-Formatting.md** - Message Formatting guide
+9. **Player-Management.md** - Player Management guide
+10. **Cache-System.md** - Cache System guide
 
-## Seiten-Reihenfolge
+## Page Order
 
-Die Seiten sollten in dieser Reihenfolge erstellt werden, damit die Links funktionieren:
+Pages should be created in this order so links work:
 
-1. Home.md (wird automatisch als Startseite verwendet)
+1. Home.md (automatically used as start page)
 2. Installation.md
 3. Database-Guide.md
 4. SQL-Query-Builder.md
@@ -66,12 +66,12 @@ Die Seiten sollten in dieser Reihenfolge erstellt werden, damit die Links funkti
 9. Message-Formatting.md
 10. Player-Management.md
 
-## Links aktualisieren
+## Update Links
 
-Nach dem Hochladen der Seiten funktionieren alle internen Links automatisch, da GitHub Wiki die Markdown-Links automatisch in Wiki-Links konvertiert.
+After uploading pages, all internal links work automatically, as GitHub Wiki automatically converts Markdown links to Wiki links.
 
-## Hinweis
+## Note
 
-- Die Dateinamen im Wiki sollten **ohne Leerzeichen** sein (z.B. `Database-Guide.md` statt `Database Guide.md`)
-- GitHub Wiki unterstützt Markdown-Links zwischen Seiten automatisch
-- Die Home-Seite wird automatisch als Startseite verwendet
+- File names in the wiki should be **without spaces** (e.g., `Database-Guide.md` instead of `Database Guide.md`)
+- GitHub Wiki automatically supports Markdown links between pages
+- The Home page is automatically used as the start page

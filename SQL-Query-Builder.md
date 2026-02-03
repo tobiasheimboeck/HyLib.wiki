@@ -1,42 +1,42 @@
 # SQL Query Builder
 
-Der SQL Query Builder bietet eine type-safe, fluent API für SQL-Queries mit automatischem SQL-Injection-Schutz.
+The SQL Query Builder provides a type-safe, fluent API for SQL queries with automatic SQL injection protection.
 
-## Überblick
+## Overview
 
-Der `SqlBuilder` unterstützt:
+The `SqlBuilder` supports:
 
-- **SELECT** Queries mit JOINs, WHERE, ORDER BY, LIMIT
-- **INSERT** Queries
-- **UPDATE** Queries mit WHERE
-- **DELETE** Queries mit WHERE
+- **SELECT** queries with JOINs, WHERE, ORDER BY, LIMIT
+- **INSERT** queries
+- **UPDATE** queries with WHERE
+- **DELETE** queries with WHERE
 
-Alle Queries verwenden:
-- Validierte Table- und Column-Identifier
-- Parameterized Statements (PreparedStatement) für alle Werte
-- Keine String-Konkatenation für User-Input
+All queries use:
+- Validated Table and Column identifiers
+- Parameterized Statements (PreparedStatement) for all values
+- No string concatenation for user input
 
-## Grundlagen
+## Basics
 
-### Table und Column erstellen
+### Create Table and Column
 
 ```java
 import dev.spacetivity.tobi.hylib.database.api.connection.impl.sql.*;
 
-// Table definieren
+// Define table
 Table usersTable = Table.of("users");
 
-// Columns definieren
+// Define columns
 Column idCol = Column.of("id");
 Column nameCol = Column.of("name");
 Column emailCol = Column.of("email");
 ```
 
-**Wichtig:** Verwende immer `Table.of()` und `Column.of()` statt Strings direkt!
+**Important:** Always use `Table.of()` and `Column.of()` instead of strings directly!
 
 ## SELECT Queries
 
-### Einfache SELECT Query
+### Simple SELECT Query
 
 ```java
 import dev.spacetivity.tobi.hylib.database.api.connection.impl.sql.builder.*;
@@ -46,7 +46,7 @@ BuiltQuery query = SqlBuilder.select(idCol, nameCol, emailCol)
     .build();
 ```
 
-### SELECT mit WHERE
+### SELECT with WHERE
 
 ```java
 BuiltQuery query = SqlBuilder.select(idCol, nameCol)
@@ -55,7 +55,7 @@ BuiltQuery query = SqlBuilder.select(idCol, nameCol)
     .build();
 ```
 
-### SELECT mit mehreren WHERE-Bedingungen
+### SELECT with Multiple WHERE Conditions
 
 ```java
 BuiltQuery query = SqlBuilder.select(idCol, nameCol)
@@ -63,10 +63,10 @@ BuiltQuery query = SqlBuilder.select(idCol, nameCol)
     .where(idCol, 123)
     .where(nameCol, "John")
     .build();
-// Generiert: WHERE id = ? AND name = ?
+// Generates: WHERE id = ? AND name = ?
 ```
 
-### SELECT mit ORDER BY
+### SELECT with ORDER BY
 
 ```java
 BuiltQuery query = SqlBuilder.select(idCol, nameCol)
@@ -75,7 +75,7 @@ BuiltQuery query = SqlBuilder.select(idCol, nameCol)
     .build();
 ```
 
-### SELECT mit LIMIT
+### SELECT with LIMIT
 
 ```java
 BuiltQuery query = SqlBuilder.select(idCol, nameCol)
@@ -84,7 +84,7 @@ BuiltQuery query = SqlBuilder.select(idCol, nameCol)
     .build();
 ```
 
-### SELECT mit JOINs
+### SELECT with JOINs
 
 ```java
 Table postsTable = Table.of("posts");
@@ -101,7 +101,7 @@ BuiltQuery query = SqlBuilder.select(
     .build();
 ```
 
-### JOIN Typen
+### JOIN Types
 
 ```java
 // INNER JOIN
@@ -114,9 +114,9 @@ BuiltQuery query = SqlBuilder.select(
 .rightJoin(postsTable, userIdCol, idCol)
 ```
 
-### Qualified WHERE für JOINs
+### Qualified WHERE for JOINs
 
-Bei JOINs musst du die Tabelle spezifizieren:
+When using JOINs, you must specify the table:
 
 ```java
 BuiltQuery query = SqlBuilder.select(
@@ -133,7 +133,7 @@ BuiltQuery query = SqlBuilder.select(
 
 ## INSERT Queries
 
-### Einfacher INSERT
+### Simple INSERT
 
 ```java
 BuiltQuery insert = SqlBuilder.insertInto(usersTable)
@@ -143,13 +143,13 @@ BuiltQuery insert = SqlBuilder.insertInto(usersTable)
     .build();
 ```
 
-### INSERT ausführen
+### Execute INSERT
 
 ```java
-// Mit Repository
+// With Repository
 executeUpdate(insert);
 
-// Oder direkt mit Connection
+// Or directly with Connection
 try (PreparedStatement stmt = connection.prepareStatement(insert.sql())) {
     for (int i = 0; i < insert.params().size(); i++) {
         stmt.setObject(i + 1, insert.params().get(i));
@@ -160,7 +160,7 @@ try (PreparedStatement stmt = connection.prepareStatement(insert.sql())) {
 
 ## UPDATE Queries
 
-### Einfaches UPDATE
+### Simple UPDATE
 
 ```java
 BuiltQuery update = SqlBuilder.update(usersTable)
@@ -170,9 +170,9 @@ BuiltQuery update = SqlBuilder.update(usersTable)
     .build();
 ```
 
-**Wichtig:** UPDATE sollte immer eine WHERE-Klausel haben!
+**Important:** UPDATE should always have a WHERE clause!
 
-### UPDATE mit mehreren SET-Klauseln
+### UPDATE with Multiple SET Clauses
 
 ```java
 BuiltQuery update = SqlBuilder.update(usersTable)
@@ -184,7 +184,7 @@ BuiltQuery update = SqlBuilder.update(usersTable)
 
 ## DELETE Queries
 
-### Einfaches DELETE
+### Simple DELETE
 
 ```java
 BuiltQuery delete = SqlBuilder.deleteFrom(usersTable)
@@ -192,9 +192,9 @@ BuiltQuery delete = SqlBuilder.deleteFrom(usersTable)
     .build();
 ```
 
-**Wichtig:** DELETE sollte immer eine WHERE-Klausel haben!
+**Important:** DELETE should always have a WHERE clause!
 
-### DELETE mit mehreren Bedingungen
+### DELETE with Multiple Conditions
 
 ```java
 BuiltQuery delete = SqlBuilder.deleteFrom(usersTable)
@@ -203,9 +203,9 @@ BuiltQuery delete = SqlBuilder.deleteFrom(usersTable)
     .build();
 ```
 
-## Query ausführen
+## Execute Query
 
-### Mit Repository
+### With Repository
 
 ```java
 // SELECT Query
@@ -215,41 +215,41 @@ List<User> users = query(query, this::deserializeResultSet);
 executeUpdate(insert);
 ```
 
-### Direkt mit Connection
+### Directly with Connection
 
 ```java
 import java.sql.*;
 
 // SELECT Query
 try (PreparedStatement stmt = connection.prepareStatement(query.sql())) {
-    // Parameter binden
+    // Bind parameters
     for (int i = 0; i < query.params().size(); i++) {
         stmt.setObject(i + 1, query.params().get(i));
     }
     
-    // Query ausführen
+    // Execute query
     try (ResultSet rs = stmt.executeQuery()) {
         while (rs.next()) {
-            // ResultSet verarbeiten
+            // Process ResultSet
         }
     }
 }
 
 // INSERT/UPDATE/DELETE Query
 try (PreparedStatement stmt = connection.prepareStatement(query.sql())) {
-    // Parameter binden
+    // Bind parameters
     for (int i = 0; i < query.params().size(); i++) {
         stmt.setObject(i + 1, query.params().get(i));
     }
     
-    // Query ausführen
+    // Execute query
     int rowsAffected = stmt.executeUpdate();
 }
 ```
 
-## Komplexe Beispiele
+## Complex Examples
 
-### JOIN mit mehreren Tabellen
+### JOIN with Multiple Tables
 
 ```java
 Table usersTable = Table.of("users");
@@ -272,9 +272,9 @@ BuiltQuery query = SqlBuilder.select(
     .build();
 ```
 
-### Subquery (manuell)
+### Subquery (Manual)
 
-Für komplexe Subqueries kannst du `BuiltQuery` manuell kombinieren:
+For complex subqueries, you can manually combine `BuiltQuery`:
 
 ```java
 BuiltQuery subquery = SqlBuilder.select(Column.of("user_id"))
@@ -282,27 +282,27 @@ BuiltQuery subquery = SqlBuilder.select(Column.of("user_id"))
     .where(Column.of("published"), true)
     .build();
 
-// Subquery als String verwenden (nur für komplexe Fälle)
+// Use subquery as string (only for complex cases)
 String sql = "SELECT * FROM users WHERE id IN (" + subquery.sql() + ")";
-// Parameter müssen manuell kombiniert werden
+// Parameters must be manually combined
 ```
 
-## SQL Injection Schutz
+## SQL Injection Protection
 
-Der Query Builder schützt automatisch vor SQL Injection:
+The Query Builder automatically protects against SQL injection:
 
-1. **Validierte Identifier**: Table- und Column-Namen werden validiert
-2. **Parameterized Statements**: Alle Werte werden als Parameter übergeben
-3. **Keine String-Konkatenation**: User-Input wird nie direkt in SQL eingefügt
+1. **Validated Identifiers**: Table and column names are validated
+2. **Parameterized Statements**: All values are passed as parameters
+3. **No String Concatenation**: User input is never directly inserted into SQL
 
-### ❌ Falsch (SQL Injection möglich)
+### ❌ Wrong (SQL Injection possible)
 
 ```java
-// NIEMALS so machen!
+// NEVER do this!
 String sql = "SELECT * FROM users WHERE id = " + userId;
 ```
 
-### ✅ Richtig (SQL Injection sicher)
+### ✅ Correct (SQL Injection safe)
 
 ```java
 BuiltQuery query = SqlBuilder.select(Column.of("*"))
@@ -313,13 +313,13 @@ BuiltQuery query = SqlBuilder.select(Column.of("*"))
 
 ## Best Practices
 
-1. **Immer Table und Column Objekte verwenden** - Nie Strings direkt
-2. **WHERE-Klauseln bei UPDATE/DELETE** - Verhindert versehentliche Mass-Updates
-3. **Qualified WHERE bei JOINs** - Spezifiziere die Tabelle
-4. **Parameterized Statements** - Nutze immer `BuiltQuery.params()`
-5. **Repositories für Query-Logik** - Kapsle Queries in Repositories
+1. **Always use Table and Column objects** - Never use strings directly
+2. **WHERE clauses for UPDATE/DELETE** - Prevents accidental mass updates
+3. **Qualified WHERE for JOINs** - Specify the table
+4. **Parameterized Statements** - Always use `BuiltQuery.params()`
+5. **Repositories for Query Logic** - Encapsulate queries in repositories
 
-## Nächste Schritte
+## Next Steps
 
-- **[Repository Pattern](Repository-Pattern)** - Queries in Repositories kapseln
-- **[Database Guide](Database-Guide)** - Vollständiger Database Guide
+- **[Repository Pattern](Repository-Pattern)** - Encapsulate queries in repositories
+- **[Database Guide](Database-Guide)** - Complete Database Guide

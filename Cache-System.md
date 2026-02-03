@@ -1,17 +1,17 @@
 # Cache System
 
-Das Cache System bietet In-Memory Caching für häufig genutzte Daten, um Datenbankzugriffe zu reduzieren.
+The Cache System provides in-memory caching for frequently used data to reduce database access.
 
-## Überblick
+## Overview
 
-HyLib bietet zwei Cache-Implementierungen:
+HyLib provides two cache implementations:
 
-- **AbstractInMemoryCache** - Einfacher Cache (nicht thread-safe)
-- **AbstractThreadSafeInMemoryCache** - Thread-safe Cache für Multi-Thread-Umgebungen
+- **AbstractInMemoryCache** - Simple cache (not thread-safe)
+- **AbstractThreadSafeInMemoryCache** - Thread-safe cache for multi-threaded environments
 
-## Cache erstellen
+## Creating a Cache
 
-### Thread-Safe Cache (Empfohlen)
+### Thread-Safe Cache (Recommended)
 
 ```java
 import dev.spacetivity.tobi.hylib.database.api.cache.AbstractThreadSafeInMemoryCache;
@@ -24,7 +24,7 @@ public class UserCache extends AbstractThreadSafeInMemoryCache<String, User> {
 }
 ```
 
-### Einfacher Cache
+### Simple Cache
 
 ```java
 import dev.spacetivity.tobi.hylib.database.api.cache.AbstractInMemoryCache;
@@ -37,9 +37,9 @@ public class UserCache extends AbstractInMemoryCache<String, User> {
 }
 ```
 
-## Cache verwenden
+## Using Cache
 
-### Cache registrieren
+### Register Cache
 
 ```java
 import dev.spacetivity.tobi.hylib.database.api.DatabaseProvider;
@@ -52,15 +52,15 @@ UserCache userCache = new UserCache();
 cacheLoader.register(userCache);
 ```
 
-### Cache-Operationen
+### Cache Operations
 
 ```java
 UserCache cache = new UserCache();
 
-// Insert (fügt oder ersetzt)
+// Insert (adds or replaces)
 cache.insert("user123", user);
 
-// Update (nur wenn Key existiert)
+// Update (only if key exists)
 boolean updated = cache.update("user123", updatedUser);
 
 // Get
@@ -70,7 +70,7 @@ User user = cache.getValue("user123");
 cache.remove("user123");
 ```
 
-## Cache mit Repository kombinieren
+## Combining Cache with Repository
 
 ### Cache-Through Pattern
 
@@ -86,16 +86,16 @@ public class CachedUserRepository {
     }
     
     public User getUser(String id) {
-        // Zuerst Cache prüfen
+        // First check cache
         User cached = cache.getValue(id);
         if (cached != null) {
             return cached;
         }
         
-        // Falls nicht im Cache, aus Datenbank laden
+        // If not in cache, load from database
         User user = repository.getSync(UserRepository.ID_COL, Integer.parseInt(id));
         if (user != null) {
-            // In Cache speichern
+            // Store in cache
             cache.insert(id, user);
         }
         
@@ -103,18 +103,18 @@ public class CachedUserRepository {
     }
     
     public void updateUser(User user) {
-        // Datenbank aktualisieren
+        // Update database
         repository.updateUser(user);
         
-        // Cache aktualisieren
+        // Update cache
         cache.update(user.getId().toString(), user);
     }
     
     public void deleteUser(String id) {
-        // Aus Datenbank löschen
+        // Delete from database
         repository.delete(UserRepository.ID_COL, Integer.parseInt(id));
         
-        // Aus Cache entfernen
+        // Remove from cache
         cache.remove(id);
     }
 }
@@ -129,16 +129,16 @@ public class CachedUserService {
     private final UserCache cache;
     
     public User getUser(String id) {
-        // Cache prüfen
+        // Check cache
         User cached = cache.getValue(id);
         if (cached != null) {
             return cached;
         }
         
-        // Aus Datenbank laden
+        // Load from database
         User user = repository.getSync(UserRepository.ID_COL, Integer.parseInt(id));
         
-        // In Cache speichern (falls gefunden)
+        // Store in cache (if found)
         if (user != null) {
             cache.insert(id, user);
         }
@@ -151,15 +151,15 @@ public class CachedUserService {
     }
     
     public void clearCache() {
-        // Cache komplett leeren (falls unterstützt)
-        // Oder alle Keys einzeln entfernen
+        // Clear cache completely (if supported)
+        // Or remove all keys individually
     }
 }
 ```
 
 ## Cache Loader
 
-Der `CacheLoader` verwaltet alle registrierten Caches:
+The `CacheLoader` manages all registered caches:
 
 ```java
 import dev.spacetivity.tobi.hylib.database.api.cache.CacheLoader;
@@ -167,23 +167,23 @@ import dev.spacetivity.tobi.hylib.database.api.cache.CacheLoader;
 DatabaseApi api = DatabaseProvider.getApi();
 CacheLoader cacheLoader = api.getCacheLoader();
 
-// Cache registrieren
+// Register cache
 UserCache userCache = new UserCache();
 cacheLoader.register(userCache);
 
-// Alle Caches abrufen
+// Get all caches
 List<Cache<?, ?>> allCaches = cacheLoader.getCaches();
 ```
 
 ## Best Practices
 
-1. **Thread-Safe für Multi-Thread** - Verwende `AbstractThreadSafeInMemoryCache` in Multi-Thread-Umgebungen
-2. **Cache-Through Pattern** - Für automatisches Caching bei Repository-Zugriffen
-3. **Cache-Invalidierung** - Entferne Cache-Einträge bei Updates/Deletes
-4. **TTL (Time-To-Live)** - Implementiere TTL für automatische Expiration (falls benötigt)
-5. **Memory Management** - Überwache Cache-Größe bei großen Datensätzen
+1. **Thread-Safe for Multi-Thread** - Use `AbstractThreadSafeInMemoryCache` in multi-threaded environments
+2. **Cache-Through Pattern** - For automatic caching on repository access
+3. **Cache Invalidation** - Remove cache entries on updates/deletes
+4. **TTL (Time-To-Live)** - Implement TTL for automatic expiration (if needed)
+5. **Memory Management** - Monitor cache size for large datasets
 
-## Beispiel: Vollständiger Cache
+## Example: Complete Cache
 
 ```java
 import dev.spacetivity.tobi.hylib.database.api.cache.AbstractThreadSafeInMemoryCache;
@@ -209,7 +209,7 @@ public class UserCache extends AbstractThreadSafeInMemoryCache<String, User> {
     public User getValue(String key) {
         Long timestamp = timestamps.get(key);
         if (timestamp != null && System.currentTimeMillis() - timestamp > ttlMillis) {
-            // TTL abgelaufen
+            // TTL expired
             remove(key);
             return null;
         }
@@ -224,7 +224,7 @@ public class UserCache extends AbstractThreadSafeInMemoryCache<String, User> {
 }
 ```
 
-## Nächste Schritte
+## Next Steps
 
-- **[Database Guide](Database-Guide)** - Vollständiger Database Guide
-- **[Repository Pattern](Repository-Pattern)** - Repository-Implementierung mit Caching
+- **[Database Guide](Database-Guide)** - Complete Database Guide
+- **[Repository Pattern](Repository-Pattern)** - Repository implementation with caching
