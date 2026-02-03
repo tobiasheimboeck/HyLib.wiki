@@ -75,7 +75,7 @@ LangKey key = LangKey.of("command.usage");
 Message message = localizationService.translate(key);
 
 // Translate (with specific language)
-Message message = localizationService.translate(key, Lang.GERMAN);
+Message message = localizationService.translate(key, Lang.of("de"));
 ```
 
 ### With Placeholders
@@ -102,7 +102,7 @@ Message message = localizationService.translate(
 // Translation as String (without Message parsing)
 String translation = localizationService.getRawTranslation(
     LangKey.of("command.usage"),
-    Lang.ENGLISH,
+    Lang.of("en"),
     Placeholder.of("command", "help")
 );
 ```
@@ -124,8 +124,8 @@ Set<Lang> availableLangs = localizationService.getAvailableLanguages();
 ### Check Language
 
 ```java
-boolean isAvailable = localizationService.isLanguageAvailable(Lang.GERMAN);
-boolean hasKey = localizationService.hasKey(LangKey.of("command.usage"), Lang.ENGLISH);
+boolean isAvailable = localizationService.isLanguageAvailable(Lang.of("de"));
+boolean hasKey = localizationService.hasKey(LangKey.of("command.usage"), Lang.of("en"));
 ```
 
 ## Placeholders
@@ -185,24 +185,31 @@ localizationService.registerLanguageSource(plugin2ClassLoader);
 
 **Important:** Later registered sources override existing keys!
 
-## Lang Enum
+## Lang Class
 
-### Available Languages
-
-```java
-Lang.ENGLISH    // en
-Lang.GERMAN     // de
-Lang.FRENCH     // fr
-Lang.SPANISH    // es
-// ... more languages
-```
-
-### Custom Language
+### Creating Lang Objects
 
 ```java
-// Create custom language
-Lang customLang = Lang.of("custom", "Custom Language");
+// Create Lang from ISO 639-1 language code
+Lang english = Lang.of("en");
+Lang german = Lang.of("de");
+Lang french = Lang.of("fr");
+Lang spanish = Lang.of("es");
+// ... any ISO 639-1 language code
 ```
+
+### Common Language Codes
+
+- `"en"` - English
+- `"de"` - German
+- `"fr"` - French
+- `"es"` - Spanish
+- `"it"` - Italian
+- `"pt"` - Portuguese
+- `"ru"` - Russian
+- `"zh"` - Chinese
+- `"ja"` - Japanese
+- `"ko"` - Korean
 
 ## Best Practices
 
@@ -246,7 +253,7 @@ public class MyPlugin extends JavaPlugin {
     public void sendLanguageSetMessage(PlayerRef player, Lang lang) {
         Message message = localizationService.translate(
             LANGUAGE_SET,
-            Placeholder.of("language", lang.displayName())
+            Placeholder.of("language", lang.getCode())
         );
         player.sendMessage(message);
     }

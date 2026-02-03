@@ -120,7 +120,7 @@ playerService.deleteHyPlayer(playerId);
 import dev.spacetivity.tobi.hylib.hytale.api.localization.Lang;
 
 UUID playerId = UUID.fromString("...");
-Lang newLang = Lang.GERMAN;
+Lang newLang = Lang.of("de");
 
 // Change language (database + cache)
 playerService.changeLanguage(playerId, newLang);
@@ -134,7 +134,7 @@ import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 
 UUID playerId = UUID.fromString("...");
-Lang newLang = Lang.GERMAN;
+Lang newLang = Lang.of("de");
 Ref<EntityStore> playerRef = ...;
 Store<EntityStore> store = ...;
 
@@ -292,7 +292,7 @@ public class PlayerManager {
         Message message = localizationService.translate(
             key,
             newLang,
-            Placeholder.of("language", newLang.displayName())
+            Placeholder.of("language", newLang.getCode())
         );
         playerRef.sendMessage(message);
     }
