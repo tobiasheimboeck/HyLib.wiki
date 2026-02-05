@@ -79,7 +79,10 @@ Add the required HyLib modules to your `build.gradle.kts`:
 dependencies {
     // Database API (Hytale-independent)
     implementation("dev.spacetivity.tobi.hylib.database:database-api:VERSION")
-    implementation("dev.spacetivity.tobi.hylib.database:database-common:VERSION")
+    
+    // Database Common - Only needed if hylib-runtime-hytale plugin is NOT installed on the server
+    // If the runtime plugin is installed, you only need database-api
+    // implementation("dev.spacetivity.tobi.hylib.database:database-common:VERSION")
     
     // Hytale API (for Hytale-specific features)
     implementation("dev.spacetivity.tobi.hylib.hytale:hytale-api:VERSION")
@@ -98,8 +101,8 @@ dependencies {
 ```
 
 **Important:** 
-- If you have the `hylib-runtime-hytale` plugin installed on your server, you **do not need** to include `hytale-common` as a dependency. The runtime plugin already provides the implementations.
-- Only add `hytale-common` if you're running HyLib without the runtime plugin.
+- If you have the `hylib-runtime-hytale` plugin installed on your server, you **only need** the API modules (`database-api` and `hytale-api`). The runtime plugin already provides all implementations (`database-common` and `hytale-common`).
+- Only add `database-common` and `hytale-common` if you're running HyLib without the runtime plugin.
 
 **Replace `VERSION`** with the desired version (e.g., `1.0.0`).
 
@@ -152,7 +155,7 @@ repositories {
 dependencies {
     // HyLib Database Modules
     implementation("dev.spacetivity.tobi.hylib.database:database-api:1.0.0")
-    implementation("dev.spacetivity.tobi.hylib.database:database-common:1.0.0")
+    // Note: database-common is not needed if hylib-runtime-hytale plugin is installed on the server
     
     // HyLib Hytale Modules
     implementation("dev.spacetivity.tobi.hylib.hytale:hytale-api:1.0.0")
