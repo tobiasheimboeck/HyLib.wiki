@@ -83,7 +83,10 @@ dependencies {
     
     // Hytale API (for Hytale-specific features)
     implementation("dev.spacetivity.tobi.hylib.hytale:hytale-api:VERSION")
-    implementation("dev.spacetivity.tobi.hylib.hytale:hytale-common:VERSION")
+    
+    // Hytale Common - Only needed if hylib-runtime-hytale plugin is NOT installed on the server
+    // If the runtime plugin is installed, you only need hytale-api
+    // implementation("dev.spacetivity.tobi.hylib.hytale:hytale-common:VERSION")
     
     // Hytale Server (for BuilderCodec and Config)
     compileOnly("com.hypixel.hytale:Server:2026.01.22-6f8bdbdc4")
@@ -93,6 +96,10 @@ dependencies {
     annotationProcessor("org.projectlombok:lombok:1.18.30")
 }
 ```
+
+**Important:** 
+- If you have the `hylib-runtime-hytale` plugin installed on your server, you **do not need** to include `hytale-common` as a dependency. The runtime plugin already provides the implementations.
+- Only add `hytale-common` if you're running HyLib without the runtime plugin.
 
 **Replace `VERSION`** with the desired version (e.g., `1.0.0`).
 
@@ -149,7 +156,7 @@ dependencies {
     
     // HyLib Hytale Modules
     implementation("dev.spacetivity.tobi.hylib.hytale:hytale-api:1.0.0")
-    implementation("dev.spacetivity.tobi.hylib.hytale:hytale-common:1.0.0")
+    // Note: hytale-common is not needed if hylib-runtime-hytale plugin is installed on the server
     
     // Hytale Server
     compileOnly("com.hypixel.hytale:Server:2026.01.22-6f8bdbdc4")
