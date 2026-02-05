@@ -58,10 +58,6 @@ repositories {
 
 ### Configure Your Project
 
-You have two options to provide the token:
-
-**Option A: gradle.properties (Recommended for local development)**
-
 Create a `gradle.properties` file in the project root:
 
 ```properties
@@ -72,22 +68,6 @@ github.token=ghp_your_personal_access_token_here
 **Important:** 
 - `gradle.properties` should be in `.gitignore` and **never committed**!
 - Each developer needs their own token
-
-**Option B: Environment Variables**
-
-```bash
-# Linux/Mac
-export GITHUB_ACTOR=your-github-username
-export GITHUB_TOKEN=ghp_your_personal_access_token_here
-
-# Windows (PowerShell)
-$env:GITHUB_ACTOR="your-github-username"
-$env:GITHUB_TOKEN="ghp_your_personal_access_token_here"
-
-# Windows (CMD)
-set GITHUB_ACTOR=your-github-username
-set GITHUB_TOKEN=ghp_your_personal_access_token_here
-```
 
 **Note:** Even though the HyLib repository is public, GitHub Packages requires authentication for all package downloads. Each developer needs their own token with `read:packages` permission.
 
