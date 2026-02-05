@@ -45,9 +45,22 @@ repositories {
 
 ## Step 2: Set Up Authentication
 
-GitHub Packages requires authentication. You have two options:
+**Important:** GitHub Packages requires authentication even for public packages. **Each user needs to create their own GitHub token** - tokens cannot be shared. This is a GitHub design decision, not a HyLib requirement.
 
-### Option A: gradle.properties (Recommended for local development)
+### Create Your GitHub Token
+
+1. Go to [GitHub Settings > Developer settings > Personal access tokens](https://github.com/settings/tokens)
+2. Click "Generate new token (classic)"
+3. Give it a name (e.g., "HyLib Packages")
+4. Select the `read:packages` permission
+5. Click "Generate token"
+6. Copy the token (starts with `ghp_`) - **you won't see it again!**
+
+### Configure Your Project
+
+You have two options to provide the token:
+
+**Option A: gradle.properties (Recommended for local development)**
 
 Create a `gradle.properties` file in the project root:
 
@@ -56,9 +69,11 @@ github.username=your-github-username
 github.token=ghp_your_personal_access_token_here
 ```
 
-**Important:** `gradle.properties` should be in `.gitignore` and not committed!
+**Important:** 
+- `gradle.properties` should be in `.gitignore` and **never committed**!
+- Each developer needs their own token
 
-### Option B: Environment Variables
+**Option B: Environment Variables**
 
 ```bash
 # Linux/Mac
@@ -74,12 +89,7 @@ set GITHUB_ACTOR=your-github-username
 set GITHUB_TOKEN=ghp_your_personal_access_token_here
 ```
 
-### Create GitHub Token
-
-1. Go to: https://github.com/settings/tokens
-2. Click "Generate new token (classic)"
-3. Select the `read:packages` permission (and optionally `write:packages` for publishing)
-4. Copy the generated token (starts with `ghp_`)
+**Note:** Even though the HyLib repository is public, GitHub Packages requires authentication for all package downloads. Each developer needs their own token with `read:packages` permission.
 
 ## Step 3: Add Dependencies
 
@@ -188,17 +198,25 @@ After installation:
 
 ### "Could not resolve dependency"
 
-- Make sure your GitHub token is correct and has the `read:packages` permission
+- Make sure you have created your own GitHub token (each user needs their own)
+- Verify the token has the `read:packages` permission
 - Check if the repository name is correct (`Spacetivity/HyLib`)
 - Try `./gradlew build --refresh-dependencies`
 
 ### "Authentication failed"
 
 - Check your `gradle.properties` or environment variables
-- Make sure the token hasn't expired
+- Make sure you're using your own token (not someone else's)
+- Verify the token hasn't expired
 - Token must start with `ghp_`
+- Make sure `gradle.properties` is in the correct location (project root)
 
 ### "Package not found"
 
 - Check if the version exists: `https://github.com/Spacetivity/HyLib/packages`
-- Make sure you have access to the repository (for private repos)
+- Verify your token has `read:packages` permission
+- Make sure you're authenticated correctly
+
+### "Why do I need a token for a public repository?"
+
+This is a GitHub Packages limitation - even public packages require authentication. Each developer needs to create their own token with `read:packages` permission. This is a one-time setup per developer.

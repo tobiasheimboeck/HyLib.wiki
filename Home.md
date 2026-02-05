@@ -51,7 +51,7 @@ HyLib follows a modular architecture:
 - **`database-common`**: Standard implementations (MariaDB Connector, Connection Handler)
 - **`hytale-api`**: Hytale-specific API interfaces (Codec Builder, Localization, Messages)
 - **`hytale-common`**: Implementations (Codec Builder, JSON Language Loader, Message Parser)
-- **`hytale-plugin`**: Complete Hytale plugin combining both APIs
+- **`hylib-runtime-hytale`**: Complete Hytale plugin combining both APIs
 
 ## Requirements
 
