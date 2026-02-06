@@ -2,6 +2,8 @@
 
 The MessageParser converts formatted strings with tags into Hytale Message objects.
 
+**Note:** HyLib uses [HyMessage](https://github.com/tobiasheimboeck/HyMessage) internally for message parsing. The `MessageParser` interface is provided by HyLib's API, but the implementation comes from HyMessage, which is bundled with HyLib.
+
 ## Overview
 
 The MessageParser supports:

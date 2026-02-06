@@ -2,6 +2,8 @@
 
 The Localization System provides multi-language support with automatic fallback logic and placeholder support.
 
+**Note:** HyLib uses [HyMessage](https://github.com/tobiasheimboeck/HyMessage) internally for parsing formatted messages in translations. All formatting tags supported by HyMessage can be used in your language files.
+
 ## Overview
 
 The Localization System supports:
