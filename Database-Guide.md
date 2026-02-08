@@ -263,6 +263,42 @@ ScheduledTask task = scheduler.runTaskLater(() -> {
 }, Duration.ofSeconds(5));
 ```
 
+### Schedule at Time of Day
+
+Schedule a task to execute at a specific time of day, repeating at a specified interval (e.g., daily, every 3 days):
+
+```java
+import java.time.LocalTime;
+import java.time.Period;
+
+// Schedule task to run daily at midnight (00:00)
+ScheduledTask dailyTask = scheduler.scheduleAtTimeOfDay(
+    LocalTime.of(0, 0),
+    () -> {
+        System.out.println("Daily task at midnight");
+    }
+);
+
+// Schedule task to run every 3 days at 14:30
+ScheduledTask periodicTask = scheduler.scheduleAtTimeOfDay(
+    LocalTime.of(14, 30),
+    Period.ofDays(3),
+    () -> {
+        System.out.println("Task every 3 days at 14:30");
+    }
+);
+
+// Schedule task to run daily at 12:00 (noon)
+ScheduledTask noonTask = scheduler.scheduleAtTimeOfDay(
+    LocalTime.of(12, 0),
+    () -> {
+        System.out.println("Daily task at noon");
+    }
+);
+```
+
+**Note:** If the specified time has already passed today, the task will be scheduled for the next occurrence (e.g., tomorrow for daily tasks).
+
 ### Task Management
 
 ```java
