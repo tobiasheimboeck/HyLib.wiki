@@ -6,11 +6,12 @@ The Database API of HyLib provides a type-safe, SQL-injection-safe interface for
 
 The Database module consists of:
 
-- **DatabaseApi**: Central API for connections, cache, repositories, and executor
+- **DatabaseApi**: Central API for connections, cache, repositories, executor, and scheduler
 - **DatabaseConnectionHandler**: Manages database connections and connectors
 - **SqlBuilder**: Type-safe SQL Query Builder
 - **Repository Pattern**: Base repositories for CRUD operations
 - **Cache System**: In-Memory caching for frequently used data
+- **TaskScheduler**: Scheduler for delayed and periodic task execution
 
 ## Initialization
 
@@ -175,6 +176,149 @@ Future<?> future = api.execute(() -> {
 future.get();
 ```
 
+## Task Scheduler
+
+The DatabaseApi provides a `TaskScheduler` for delayed and periodic task execution. The scheduler uses dedicated threads for scheduling while delegating actual task execution to the executor service (typically virtual threads).
+
+### Get Scheduler
+
+```java
+import dev.spacetivity.tobi.hylib.database.api.DatabaseProvider;
+import dev.spacetivity.tobi.hylib.database.api.scheduler.TaskScheduler;
+import dev.spacetivity.tobi.hylib.database.api.scheduler.ScheduledTask;
+
+DatabaseApi api = DatabaseProvider.getApi();
+TaskScheduler scheduler = api.getScheduler();
+```
+
+### Schedule Task with Delay
+
+Schedule a task to execute once after a specified delay:
+
+```java
+import java.time.Duration;
+
+// Schedule task to run after 5 seconds
+ScheduledTask task = scheduler.schedule(() -> {
+    System.out.println("Task executed after delay");
+}, Duration.ofSeconds(5));
+
+// Cancel the task if needed
+task.cancel();
+```
+
+### Schedule Task at Specific Time
+
+Schedule a task to execute at a specific point in time:
+
+```java
+import java.time.Instant;
+
+// Schedule task to run at a specific time
+Instant executionTime = Instant.now().plusSeconds(10);
+ScheduledTask task = scheduler.scheduleAtTime(() -> {
+    System.out.println("Task executed at scheduled time");
+}, executionTime);
+```
+
+### Schedule Recurring Task (Fixed Rate)
+
+Schedule a task to execute repeatedly at a fixed rate:
+
+```java
+// Execute every 5 seconds, starting after 2 seconds
+ScheduledTask task = scheduler.scheduleAtFixedRate(
+    () -> {
+        System.out.println("Recurring task executed");
+    },
+    Duration.ofSeconds(2),  // Initial delay
+    Duration.ofSeconds(5)   // Period between executions
+);
+```
+
+### Schedule Recurring Task (Fixed Delay)
+
+Schedule a task to execute repeatedly with a fixed delay between the end of one execution and the start of the next:
+
+```java
+// Execute with 3 seconds delay between executions
+ScheduledTask task = scheduler.scheduleWithFixedDelay(
+    () -> {
+        System.out.println("Task executed");
+        // If this takes 1 second, next execution starts 3 seconds after this completes
+    },
+    Duration.ofSeconds(1),  // Initial delay
+    Duration.ofSeconds(3)    // Delay between executions
+);
+```
+
+### Run Task Later (Auto-Remove)
+
+Schedule a one-time task that is automatically removed after execution:
+
+```java
+// Task is automatically removed after execution
+ScheduledTask task = scheduler.runTaskLater(() -> {
+    System.out.println("Task executed and removed");
+}, Duration.ofSeconds(5));
+```
+
+### Task Management
+
+```java
+// Get task by ID
+ScheduledTask task = scheduler.getTask(123);
+
+// Check if task is cancelled
+if (task != null && !task.isCancelled()) {
+    System.out.println("Task is still active");
+}
+
+// Get remaining delay
+Duration remaining = scheduler.getRemainingDelay(123);
+if (remaining != null) {
+    System.out.println("Task will execute in: " + remaining);
+}
+
+// Get all scheduled tasks
+Set<ScheduledTask> allTasks = scheduler.getAllTasks();
+
+// Get task count
+int count = scheduler.getTaskCount();
+
+// Cancel specific task
+scheduler.cancelTask(123);
+
+// Cancel all tasks
+scheduler.cancelAll();
+```
+
+### Complete Example
+
+```java
+import dev.spacetivity.tobi.hylib.database.api.DatabaseProvider;
+import dev.spacetivity.tobi.hylib.database.api.scheduler.TaskScheduler;
+import dev.spacetivity.tobi.hylib.database.api.scheduler.ScheduledTask;
+import java.time.Duration;
+
+DatabaseApi api = DatabaseProvider.getApi();
+TaskScheduler scheduler = api.getScheduler();
+
+// Schedule periodic database cleanup
+ScheduledTask cleanupTask = scheduler.scheduleAtFixedRate(
+    () -> {
+        // Perform cleanup operations
+        userRepository.deleteInactiveUsers();
+        cacheLoader.clearExpiredEntries();
+    },
+    Duration.ofMinutes(5),  // Start after 5 minutes
+    Duration.ofHours(1)      // Run every hour
+);
+
+// Later, cancel the cleanup task
+cleanupTask.cancel();
+```
+
 ## Best Practices
 
 1. **Always use Table and Column objects** - Never use strings directly in SQL
@@ -182,6 +326,7 @@ future.get();
 3. **Repositories for Domain Logic** - Encapsulate database operations in repositories
 4. **Cache for frequently used data** - Reduce database access
 5. **Asynchronous operations for long tasks** - Use the ExecutorService
+6. **Use TaskScheduler for timed operations** - Schedule periodic tasks or delayed execution
 
 ## Next Steps
 

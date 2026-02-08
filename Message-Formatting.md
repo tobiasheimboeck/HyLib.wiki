@@ -18,19 +18,30 @@ The MessageParser supports:
 
 ### Using MessageParser
 
+HyLib uses [HyMessage](https://github.com/tobiasheimboeck/HyMessage) for message parsing. Access it directly:
+
 ```java
-import dev.spacetivity.tobi.hylib.hytale.api.HytaleProvider;
-import dev.spacetivity.tobi.hylib.hytale.api.message.MessageParser;
+import dev.spacetivity.tobi.hymessage.api.HyMessages;
 import com.hypixel.hytale.server.core.Message;
 
-HytaleApi api = HytaleProvider.getApi();
-MessageParser parser = api.getMessageParser();
-
-// Parse string with tags
+// Parse string with tags using HyMessage
 String text = "<red>Hello</red> <bold>World</bold>";
-Message message = parser.parse(text);
+Message message = HyMessages.parse(text);
 
 // Send message
+player.sendMessage(message);
+```
+
+Or use the MessageParser directly:
+
+```java
+import dev.spacetivity.tobi.hymessage.api.HyMessageProvider;
+import dev.spacetivity.tobi.hymessage.api.message.MessageParser;
+import com.hypixel.hytale.server.core.Message;
+
+MessageParser parser = HyMessageProvider.getApi().getMessageParser();
+String text = "<red>Hello</red> <bold>World</bold>";
+Message message = parser.parse(text);
 player.sendMessage(message);
 ```
 
